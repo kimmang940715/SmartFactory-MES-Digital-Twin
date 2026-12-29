@@ -278,3 +278,7 @@ TestResults/
 .nyc_output/
 *.coverage
 *.coveragexml
+
+# Unity Factory Third-Party Assets
+**/Assets/UnityFactorySceneHDRP/
+**/Assets/UnityFactorySceneHDRP.meta
