@@ -1,0 +1,280 @@
+
+# ==================================================
+# SmartFactory MES & Digital Twin
+# ==================================================
+
+# ==================================================
+# 01. Windows / macOS
+# ==================================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+._*
+
+
+# ==================================================
+# 02. IDE - Visual Studio
+# ==================================================
+
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+ipch/
+
+
+# ==================================================
+# 03. IDE - IntelliJ IDEA
+# ==================================================
+
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+
+# ==================================================
+# 04. IDE - Visual Studio Code
+# ==================================================
+
+.vscode/*
+!.vscode/extensions.json
+
+
+# ==================================================
+# 05. Unity
+# ==================================================
+
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+
+**/Assets/AssetStoreTools/
+**/Assets/StreamingAssets/aa/
+**/Assets/AddressableAssetsData/*/*.bin*
+
+*.unitypackage
+*.apk
+*.aab
+*.app
+*.unityproj
+*.pidb
+*.booproj
+
+# Unity generated solution and project files
+/Simulator.Unity/**/*.csproj
+/Simulator.Unity/**/*.sln
+/Simulator.Unity/**/*.slnx
+
+# Unity third-party assets
+**/Assets/ThirdParty/
+**/Assets/ThirdParty.meta
+**/Assets/UnityFactory/
+**/Assets/UnityFactory.meta
+**/Assets/Unity Factory/
+**/Assets/Unity Factory.meta
+
+
+# ==================================================
+# 06. C# / .NET / WinForms / IO Server
+# ==================================================
+
+**/[Bb]in/
+**/[Oo]bj/
+**/[Dd]ebug/
+**/[Rr]elease/
+**/[Tt]est[Rr]esults/
+**/artifacts/
+**/publish/
+
+*.dll
+*.exe
+*.pdb
+*.cache
+*.nupkg
+*.snupkg
+*.trx
+*.coverage
+*.coveragexml
+
+# NuGet
+**/packages/
+*.nuget.props
+*.nuget.targets
+
+# Local configuration
+appsettings.Local.json
+appsettings.Development.local.json
+
+
+# ==================================================
+# 07. Java / Spring Boot
+# ==================================================
+
+*.class
+*.jar
+*.war
+*.ear
+*.hprof
+hs_err_pid*
+replay_pid*
+
+**/target/
+**/build/
+
+# Spring Boot local configuration
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# Gradle
+.gradle/
+**/.gradle/
+
+# Keep Gradle Wrapper
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.properties
+!**/gradlew
+!**/gradlew.bat
+
+
+# ==================================================
+# 08. React / TypeScript / Node.js
+# ==================================================
+
+node_modules/
+dist/
+coverage/
+.next/
+.nuxt/
+.vite/
+.cache/
+.eslintcache
+
+*.tsbuildinfo
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# ==================================================
+# 09. MSSQL / Database
+# ==================================================
+
+*.mdf
+*.ndf
+*.ldf
+*.bak
+*.trn
+*.bacpac
+*.dacpac
+
+# DBeaver local settings
+.dbeaver/
+.dbeaver-data-sources.xml
+data-sources.json
+credentials-config.json
+
+# Database export and backup
+/Database/Backup/
+/Database/Export/
+/Database/PrivateData/
+
+
+# ==================================================
+# 10. OpenPLC
+# ==================================================
+
+/PLC/runtime/
+/PLC/logs/
+/PLC/build/
+/PLC/.cache/
+
+
+# ==================================================
+# 11. Blender / 3D Modeling
+# ==================================================
+
+*.blend1
+*.blend2
+*.blend@
+*.blend[0-9]*
+
+/Models/Cache/
+/Models/RenderOutput/
+
+
+# ==================================================
+# 12. Docker
+# ==================================================
+
+docker-compose.override.yml
+compose.override.yaml
+/docker-data/
+
+
+# ==================================================
+# 13. Environment Variables / Security
+# ==================================================
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+secrets.json
+secrets.yml
+secrets.yaml
+credentials.json
+
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# ==================================================
+# 14. Logs / Temporary Files
+# ==================================================
+
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*.pid
+*.lock.tmp
+
+logs/
+tmp/
+temp/
+
+
+# ==================================================
+# 15. Test / Coverage
+# ==================================================
+
+coverage/
+TestResults/
+.nyc_output/
+*.coverage
+*.coveragexml
