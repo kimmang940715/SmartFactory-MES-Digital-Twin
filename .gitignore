@@ -3,6 +3,7 @@
 # SmartFactory MES & Digital Twin
 # ==================================================
 
+
 # ==================================================
 # 01. Windows / macOS
 # ==================================================
@@ -55,17 +56,18 @@ out/
 # 05. Unity
 # ==================================================
 
-**/[Ll]ibrary/
-**/[Tt]emp/
-**/[Oo]bj/
-**/[Bb]uild/
-**/[Bb]uilds/
-**/[Ll]ogs/
-**/[Uu]ser[Ss]ettings/
-**/[Mm]emoryCaptures/
-**/[Rr]ecordings/
+/MESDegitalTwin/[Ll]ibrary/
+/MESDegitalTwin/[Tt]emp/
+/MESDegitalTwin/[Oo]bj/
+/MESDegitalTwin/[Bb]uild/
+/MESDegitalTwin/[Bb]uilds/
+/MESDegitalTwin/[Ll]ogs/
+/MESDegitalTwin/[Uu]ser[Ss]ettings/
+/MESDegitalTwin/[Mm]emoryCaptures/
+/MESDegitalTwin/[Rr]ecordings/
 
 **/Assets/AssetStoreTools/
+**/Assets/AssetStoreTools.meta
 **/Assets/StreamingAssets/aa/
 **/Assets/AddressableAssetsData/*/*.bin*
 
@@ -78,17 +80,36 @@ out/
 *.booproj
 
 # Unity generated solution and project files
-/Simulator.Unity/**/*.csproj
-/Simulator.Unity/**/*.sln
-/Simulator.Unity/**/*.slnx
+
+/MESDegitalTwin/**/*.csproj
+/MESDegitalTwin/**/*.sln
+/MESDegitalTwin/**/*.slnx
+/MESDegitalTwin/**/*.csproj.user
+
+# Unity generated IDE files
+
+/MESDegitalTwin/.vs/
+/MESDegitalTwin/.idea/
+/MESDegitalTwin/.consulo/
+
+# Unity crash reports
+
+sysinfo.txt
+crashlytics-build.properties
 
 # Unity third-party assets
+
 **/Assets/ThirdParty/
 **/Assets/ThirdParty.meta
 **/Assets/UnityFactory/
 **/Assets/UnityFactory.meta
 **/Assets/Unity Factory/
 **/Assets/Unity Factory.meta
+
+# Unity Factory 1.0.0
+
+**/Assets/UnityFactorySceneHDRP/
+**/Assets/UnityFactorySceneHDRP.meta
 
 
 # ==================================================
@@ -114,11 +135,16 @@ out/
 *.coveragexml
 
 # NuGet
-**/packages/
+
+/MES.Client/**/packages/
+/IO.Server/**/packages/
+/MES.Common/**/packages/
+
 *.nuget.props
 *.nuget.targets
 
 # Local configuration
+
 appsettings.Local.json
 appsettings.Development.local.json
 
@@ -135,19 +161,22 @@ appsettings.Development.local.json
 hs_err_pid*
 replay_pid*
 
-**/target/
-**/build/
+/MES.Server/**/target/
+/MES.Server/**/build/
 
 # Spring Boot local configuration
+
 application-local.yml
 application-local.yaml
 application-local.properties
 
 # Gradle
+
 .gradle/
 **/.gradle/
 
 # Keep Gradle Wrapper
+
 !**/gradle/wrapper/gradle-wrapper.jar
 !**/gradle/wrapper/gradle-wrapper.properties
 !**/gradlew
@@ -188,12 +217,14 @@ pnpm-debug.log*
 *.dacpac
 
 # DBeaver local settings
+
 .dbeaver/
 .dbeaver-data-sources.xml
 data-sources.json
 credentials-config.json
 
 # Database export and backup
+
 /Database/Backup/
 /Database/Export/
 /Database/PrivateData/
@@ -252,6 +283,7 @@ credentials.json
 *.jks
 *.keystore
 
+
 # ==================================================
 # 14. Logs / Temporary Files
 # ==================================================
@@ -279,6 +311,25 @@ TestResults/
 *.coverage
 *.coveragexml
 
-# Unity Factory Third-Party Assets
-**/Assets/UnityFactorySceneHDRP/
-**/Assets/UnityFactorySceneHDRP.meta
+
+# ==================================================
+# 16. Unity Required Files - Exceptions
+# ==================================================
+
+# Unity package configuration
+
+!/MESDegitalTwin/Packages/
+!/MESDegitalTwin/Packages/manifest.json
+!/MESDegitalTwin/Packages/packages-lock.json
+
+# Unity plugin libraries
+
+!/MESDegitalTwin/Assets/**/*.dll
+
+# Unity project version
+
+!/MESDegitalTwin/ProjectSettings/ProjectVersion.txt
+
+# Visual Studio installation configuration
+
+!/MESDegitalTwin/.vsconfig
