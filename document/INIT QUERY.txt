@@ -1,0 +1,185 @@
+-- 5-1. 데이터베이스 생성
+IF DB_ID('SMART_FACTORY_MES') IS NULL
+BEGIN
+    CREATE DATABASE SMART_FACTORY_MES;
+END;
+GO
+
+USE SMART_FACTORY_MES;
+GO
+
+-- 5-2. 공장 마스터
+-- 파일명: MST_PLANT.sql
+CREATE TABLE dbo.MST_PLANT
+(
+    PLANT_CODE      VARCHAR(20)     NOT NULL,
+    PLANT_NAME      NVARCHAR(100)   NOT NULL,
+    DESCRIPTION     NVARCHAR(500)   NULL,
+    USE_YN          CHAR(1)         NOT NULL DEFAULT 'Y',
+    CREATE_USER     VARCHAR(50)     NOT NULL DEFAULT 'SYSTEM',
+    CREATE_DTTM     DATETIME2       NOT NULL DEFAULT SYSDATETIME(),
+    UPDATE_USER     VARCHAR(50)     NULL,
+    UPDATE_DTTM     DATETIME2       NULL,
+
+    CONSTRAINT PK_MST_PLANT
+        PRIMARY KEY (PLANT_CODE),
+
+    CONSTRAINT CK_MST_PLANT_USE_YN
+        CHECK (USE_YN IN ('Y', 'N'))
+);
+
+-- 5-3. 라인 마스터
+-- 파일명: MST_LINE.sql
+
+CREATE TABLE dbo.MST_LINE
+(
+    PLANT_CODE      VARCHAR(20)     NOT NULL,
+    LINE_CODE       VARCHAR(20)     NOT NULL,
+    LINE_NAME       NVARCHAR(100)   NOT NULL,
+    DESCRIPTION     NVARCHAR(500)   NULL,
+    USE_YN          CHAR(1)         NOT NULL DEFAULT 'Y',
+    CREATE_USER     VARCHAR(50)     NOT NULL DEFAULT 'SYSTEM',
+    CREATE_DTTM     DATETIME2       NOT NULL DEFAULT SYSDATETIME(),
+    UPDATE_USER     VARCHAR(50)     NULL,
+    UPDATE_DTTM     DATETIME2       NULL,
+
+    CONSTRAINT PK_MST_LINE
+        PRIMARY KEY (PLANT_CODE, LINE_CODE),
+
+    CONSTRAINT FK_MST_LINE_PLANT
+        FOREIGN KEY (PLANT_CODE)
+        REFERENCES dbo.MST_PLANT (PLANT_CODE),
+
+    CONSTRAINT CK_MST_LINE_USE_YN
+        CHECK (USE_YN IN ('Y', 'N'))
+);
+
+--5-4. 공정 마스터
+--파일명: MST_OPERATION.sql
+
+CREATE TABLE dbo.MST_OPERATION
+(
+    PLANT_CODE      VARCHAR(20)     NOT NULL,
+    LINE_CODE       VARCHAR(20)     NOT NULL,
+    OPER_CODE       VARCHAR(20)     NOT NULL,
+    OPER_NAME       NVARCHAR(100)   NOT NULL,
+    OPER_SEQ        INT             NOT NULL,
+    DESCRIPTION     NVARCHAR(500)   NULL,
+    USE_YN          CHAR(1)         NOT NULL DEFAULT 'Y',
+    CREATE_USER     VARCHAR(50)     NOT NULL DEFAULT 'SYSTEM',
+    CREATE_DTTM     DATETIME2       NOT NULL DEFAULT SYSDATETIME(),
+    UPDATE_USER     VARCHAR(50)     NULL,
+    UPDATE_DTTM     DATETIME2       NULL,
+
+    CONSTRAINT PK_MST_OPERATION
+        PRIMARY KEY (PLANT_CODE, LINE_CODE, OPER_CODE),
+
+    CONSTRAINT FK_MST_OPERATION_LINE
+        FOREIGN KEY (PLANT_CODE, LINE_CODE)
+        REFERENCES dbo.MST_LINE (PLANT_CODE, LINE_CODE),
+
+    CONSTRAINT CK_MST_OPERATION_USE_YN
+        CHECK (USE_YN IN ('Y', 'N'))
+);
+
+--5-5. 설비 마스터
+-- 파일명: MST_EQUIPMENT.sql
+CREATE TABLE dbo.MST_EQUIPMENT
+(
+    PLANT_CODE      VARCHAR(20)     NOT NULL,
+    LINE_CODE       VARCHAR(20)     NOT NULL,
+    OPER_CODE       VARCHAR(20)     NOT NULL,
+    EQUIP_CODE      VARCHAR(20)     NOT NULL,
+    EQUIP_NAME      NVARCHAR(100)   NOT NULL,
+    EQUIP_TYPE      VARCHAR(30)     NOT NULL,
+    DESCRIPTION     NVARCHAR(500)   NULL,
+    USE_YN          CHAR(1)         NOT NULL DEFAULT 'Y',
+    CREATE_USER     VARCHAR(50)     NOT NULL DEFAULT 'SYSTEM',
+    CREATE_DTTM     DATETIME2       NOT NULL DEFAULT SYSDATETIME(),
+    UPDATE_USER     VARCHAR(50)     NULL,
+    UPDATE_DTTM     DATETIME2       NULL,
+
+    CONSTRAINT PK_MST_EQUIPMENT
+        PRIMARY KEY
+        (
+            PLANT_CODE,
+            LINE_CODE,
+            OPER_CODE,
+            EQUIP_CODE
+        ),
+
+    CONSTRAINT FK_MST_EQUIPMENT_OPERATION
+        FOREIGN KEY (PLANT_CODE, LINE_CODE, OPER_CODE)
+        REFERENCES dbo.MST_OPERATION
+        (
+            PLANT_CODE,
+            LINE_CODE,
+            OPER_CODE
+        ),
+
+    CONSTRAINT CK_MST_EQUIPMENT_USE_YN
+        CHECK (USE_YN IN ('Y', 'N'))
+);
+
+-- 6. 초기 데이터 INSERT
+-- 파일명: 01_MasterData.sql
+
+INSERT INTO dbo.MST_PLANT
+(
+    PLANT_CODE,
+    PLANT_NAME
+)
+VALUES
+(
+    'P001',
+    N'Smart Battery Factory'
+);
+
+
+INSERT INTO dbo.MST_LINE
+(
+    PLANT_CODE,
+    LINE_CODE,
+    LINE_NAME
+)
+VALUES
+(
+    'P001',
+    'L001',
+    N'Battery Module Line'
+);
+
+
+INSERT INTO dbo.MST_OPERATION
+(
+    PLANT_CODE,
+    LINE_CODE,
+    OPER_CODE,
+    OPER_NAME,
+    OPER_SEQ
+)
+VALUES
+('P001', 'L001', 'OP010', N'Material Input',      10),
+('P001', 'L001', 'OP020', N'Cell Stacking',       20),
+('P001', 'L001', 'OP030', N'Welding',             30),
+('P001', 'L001', 'OP040', N'Quality Inspection',  40),
+('P001', 'L001', 'OP050', N'Label Printing',      50),
+('P001', 'L001', 'OP060', N'Product Unloading',    60);
+
+
+INSERT INTO dbo.MST_EQUIPMENT
+(
+    PLANT_CODE,
+    LINE_CODE,
+    OPER_CODE,
+    EQUIP_CODE,
+    EQUIP_NAME,
+    EQUIP_TYPE
+)
+VALUES
+('P001', 'L001', 'OP010', 'EQ010_01', N'Input Conveyor',        'CONVEYOR'),
+('P001', 'L001', 'OP020', 'EQ020_01', N'Cell Stacking Machine', 'STACKING'),
+('P001', 'L001', 'OP030', 'EQ030_01', N'Welding Machine',       'WELDING'),
+('P001', 'L001', 'OP040', 'EQ040_01', N'Inspection Machine',    'INSPECTION'),
+('P001', 'L001', 'OP050', 'EQ050_01', N'Label Printer',          'PRINTER'),
+('P001', 'L001', 'OP060', 'EQ060_01', N'Output Conveyor',       'CONVEYOR');
